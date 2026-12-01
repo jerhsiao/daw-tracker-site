@@ -30,8 +30,8 @@ export function Download() {
           <p>Your sessions are stored on your Mac. The app is free. <a href="https://ko-fi.com/jeremyhsiao">Support development on Ko-fi</a>.</p>
         </section>
         <figure className="screen">
-          <a className="screen-link" href="/images/overview-dashboard-dark.png" aria-label="Open full-size screenshot of the Mac app">
-            <img src="/images/overview-dashboard-dark.png" width="2200" height="1442" alt="The macOS app in dark mode with report filters and daily work time in a sample workspace." />
+          <a className="screen-link" href="/images/settings.png" aria-label="Open full-size Tracker Settings screenshot">
+            <img src="/images/settings.png" width="2200" height="1442" alt="Tracker Settings in a sample workspace, with the idle threshold set to 5 minutes." />
           </a>
         </figure>
       </div>

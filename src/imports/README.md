@@ -133,7 +133,7 @@ Logic Pro Tracker is a local macOS app that tracks your Logic Pro work sessions,
   - Close app when Logic closes
   - Hide to Dock when window closes
   - Track inactive time (on/off)
-  - Idle threshold in seconds (`30..7200`, default `300`)
+  - Set the idle threshold in seconds or minutes. The default is 5 minutes. Supported range is 30 seconds to 2 hours.
 
 ## How Tracking Works
 

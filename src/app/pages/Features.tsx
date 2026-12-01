@@ -33,7 +33,7 @@ const featureTabs: FeatureTab[] = [
       {
         title: "Time Tracking",
         description:
-          "Track total, work, and inactive time so you can see exactly where your sessions go.",
+          "Track work time and idle time per session. Set the idle threshold in seconds or minutes.",
       },
       {
         title: "Progress Charts",

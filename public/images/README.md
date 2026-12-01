@@ -6,6 +6,6 @@ App screenshots used on the website:
 4. `bounce-deliverables.png` - Bounce deliverables view
 5. `project-detail.png` - Project detail view
 
-The homepage and download page use `overview-dashboard-dark.png`. All captures show a sample workspace.
+The homepage uses `overview-dashboard-dark.png`. The download page uses `settings.png` with the idle threshold set to 5 minutes. All captures show a sample workspace.
 
 Recommended size: 1600px wide, PNG, 2x if available.
