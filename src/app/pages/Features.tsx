@@ -1,3 +1,4 @@
+import { ZoomIn } from "lucide-react";
 import {
   Tabs,
   TabsContent,
@@ -8,6 +9,7 @@ import {
 type FeatureHighlight = {
   title: string;
   description: string;
+  image?: string;
 };
 
 type FeatureTab = {
@@ -25,7 +27,7 @@ const featureTabs: FeatureTab[] = [
     label: "Overview",
     title: "Overview Dashboard",
     description:
-      "Get a complete view of your production activity with time tracking, progress charts, activity heatmaps, and top plugins weighted by session time.",
+      "Filter your sessions by date, folder, or project stage. Switch between work time, idle time, and total time.",
     imagePath: "/images/overview-dashboard.png",
     highlights: [
       {
@@ -40,8 +42,9 @@ const featureTabs: FeatureTab[] = [
       },
       {
         title: "Activity Heatmap",
+        image: "/images/activity-heatmap-dark.png",
         description:
-          "Spot productivity patterns across the week and identify your strongest hours.",
+          "See tracked time by when sessions started, from individual hours to a full year. Totals include idle time.",
       },
       {
         title: "Billing Export",
@@ -66,7 +69,7 @@ const featureTabs: FeatureTab[] = [
       {
         title: "Usage Charts",
         description:
-          "See top plugins by session-weighted usage, broken down by folder or project stage.",
+          "Rank plugins by how many projects use them, or compare counts by folder and stage.",
       },
     ],
   },
@@ -75,7 +78,7 @@ const featureTabs: FeatureTab[] = [
     label: "Library",
     title: "Project Library",
     description:
-      "Browse all your Logic projects with rich metadata including BPM, key, time signature, track count, and file size.",
+      "Browse your Logic projects by tempo, key, time signature, track count, or file size.",
     imagePath: "/images/project-library.png",
     highlights: [
       {
@@ -111,7 +114,7 @@ const featureTabs: FeatureTab[] = [
       {
         title: "Custom Tags",
         description:
-          "Tag bounces to organize versions, stems, and finals — then filter by tag to find what you need.",
+          "Tag bounces to organize versions, stems, and final mixes, then filter by tag.",
       },
     ],
   },
@@ -120,7 +123,7 @@ const featureTabs: FeatureTab[] = [
     label: "Projects",
     title: "Project Detail",
     description:
-      "Inspect any project in depth with session history, progress snapshots, plugin list, bounces, and notes.",
+      "Pick up where you left off with the latest session, bounce, and pinned note. Project totals and history follow below.",
     imagePath: "/images/project-detail.png",
     highlights: [
       {
@@ -159,97 +162,51 @@ const howItWorks = [
     step: "3",
     title: "Review Your Data",
     description:
-      "Browse analytics anytime — tracked time, plugin usage, project progress, and deliverables are all kept up to date.",
+      "Open Overview for session hours, or select a project for its plugins, recent saves, and bounces.",
   },
 ];
 
 function FeatureSection({ tab }: { tab: FeatureTab }) {
   return (
-    <TabsContent value={tab.value} className="space-y-6">
-      <div className="rounded-xl border border-border/50 bg-card p-8">
-        <h2 className="mb-2 text-2xl font-semibold tracking-tight">
-          {tab.title}
-        </h2>
-        <p className="mb-6 text-muted-foreground">{tab.description}</p>
-        <div className="overflow-hidden rounded-lg border border-border/40 shadow-lg shadow-black/[0.03]">
-          <img
-            src={tab.imagePath}
-            alt={`${tab.title} screenshot`}
-            className="w-full"
-          />
-        </div>
+    <TabsContent value={tab.value} className="feature-panel">
+      <div className="feature-detail">
+        <h2>{tab.title}</h2>
+        <p className="intro">{tab.description}</p>
+        <dl className="feature-details-list">
+          {tab.highlights.map((item) => (
+            <div key={item.title}><dt>{item.image ? <a className="text-link" href={item.image} aria-label="Open full-size activity heatmap">{item.title}</a> : item.title}</dt><dd>{item.description}</dd></div>
+          ))}
+        </dl>
       </div>
-
-      <div
-        className={`grid gap-4 ${tab.highlights.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}
-      >
-        {tab.highlights.map((highlight) => (
-          <div
-            key={highlight.title}
-            className="rounded-xl border border-border/50 bg-card p-5"
-          >
-            <h3 className="mb-1.5 font-semibold">{highlight.title}</h3>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {highlight.description}
-            </p>
-          </div>
-        ))}
-      </div>
+      <figure className="screen">
+        <a href={tab.imagePath} className="screen-link" aria-label={`Open full-size ${tab.title} screenshot`}>
+          <img src={tab.imagePath} alt={`${tab.title} in Logic Pro Tracker`} />
+          <span className="zoom-mark" aria-hidden="true"><ZoomIn size={17} /></span>
+        </a>
+        <figcaption>Sample workspace</figcaption>
+      </figure>
     </TabsContent>
   );
 }
 
 export function Features() {
   return (
-    <div className="min-h-screen py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 text-center">
-          <h1 className="mb-3 text-4xl font-bold tracking-tight">Features</h1>
-          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-            Session tracking, plugin analytics, project metadata, and bounce
-            management — built for Logic Pro producers who want to understand
-            their workflow.
-          </p>
-        </div>
-
-        <Tabs defaultValue="overview" className="w-full">
-          <TabsList className="mb-8 grid w-full grid-cols-5">
-            {featureTabs.map((tab) => (
-              <TabsTrigger key={tab.value} value={tab.value}>
-                {tab.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-
-          {featureTabs.map((tab) => (
-            <FeatureSection key={tab.value} tab={tab} />
+    <div className="site-frame content-page">
+      <h1>Features</h1>
+      <Tabs defaultValue="overview">
+        <TabsList className="feature-tabs" aria-label="App features">
+          {featureTabs.map((tab) => <TabsTrigger key={tab.value} value={tab.value}>{tab.label}</TabsTrigger>)}
+        </TabsList>
+        {featureTabs.map((tab) => <FeatureSection key={tab.value} tab={tab} />)}
+      </Tabs>
+      <section className="feature-index">
+        <h2>How It Works</h2>
+        <ol className="item-list steps">
+          {howItWorks.map((item) => (
+            <li key={item.step}><h3>{item.title}</h3><p>{item.description}</p></li>
           ))}
-        </Tabs>
-
-        <div className="mt-24">
-          <h2 className="mb-12 text-center text-3xl font-bold tracking-tight">
-            How It Works
-          </h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {howItWorks.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-xl border border-border/50 bg-card p-6 text-center"
-              >
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-                  <span className="text-xl font-bold text-primary">
-                    {item.step}
-                  </span>
-                </div>
-                <h3 className="mb-2 font-semibold">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+        </ol>
+      </section>
     </div>
   );
 }
