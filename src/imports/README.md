@@ -1,194 +1,45 @@
 # Logic Pro Tracker
 
-Logic Pro Tracker is a local macOS app that tracks your Logic Pro work sessions, project progress, plugins, and bounce deliverables.
+Logic Pro Tracker records Logic Pro sessions, project changes, plugin use, and bounces on your Mac. It stores the data in `~/Library/Application Support/com.dawtracker.app/tracker.db`. Tracking works offline, without telemetry or cloud sync.
 
-- Local-first
-- No telemetry
-- No cloud sync
+## Setup
 
-## Logic Pro Compatibility
+1. Open Tracker and go to **Settings > Library Source**. Tracker suggests folders based on existing project paths and common Logic locations under `~/Music`.
+2. Select your Logic projects folder and run a scan. The scan also indexes project `Bounces/` folders.
+3. Leave Tracker running and open a project in Logic. Enable macOS Automation access for reliable project, playback, and recording detection. Basic tracking still works without it.
 
-- Platform: macOS
-- Project format: `.logicx` bundles
-- Detection and metadata parsing are built around Logic Pro projects that contain:
-  - `Alternatives/000/MetaData.plist` for current BPM/key/time signature
-  - standard project-adjacent `Bounces/` folders for deliverables
-- There is no hard-coded Logic version gate in code. Compatibility depends on the `.logicx` bundle structure above.
-- Legacy non-`.logicx` project formats are not supported.
+Tracker reads the current BPM, key, and time signature from `Alternatives/000/MetaData.plist` in `.logicx` bundles. Compatibility depends on the bundle structure and project-adjacent `Bounces/` folders. Legacy project formats are unsupported.
 
-## What You Get
+## Sessions
 
-### Overview
+Tracker checks Logic every five seconds and captures snapshots periodically and when you save. On first launch, placeholders appear while data loads.
 
-- Total Time, Work Time, and Inactive Time cards
-- Time series charts for:
-  - Time Tracked
-  - Most Time Tracked
-  - Project Progress
-  - Optional charts: Bounces Over Time, Activity Heatmap, Top Plugins (Time-Weighted)
-- Filters:
-  - Folder
-  - Stage
-  - Work mode (`Work`, `Total`, `Inactive`)
-  - Date range (`7d`, `30d`, `90d`, `All`, or custom start/end)
+With inactive-time tracking enabled, time counts as inactive once system input has been idle for the configured threshold and Logic is neither playing nor recording. Set the threshold in seconds or minutes, from 30 seconds to two hours. The default is five minutes. Settings also lets you start hidden in the Dock, open the window with Logic, quit when Logic closes, or hide the window to the Dock when it closes.
 
-### Plugins
+## Reports
 
-- Plugin usage across:
-  - Tracked Projects
-  - All Projects
-- Date range filtering uses:
-  - `file_modified_at` first
-  - fallback to `last_opened_at`
-  - fallback to `created_at`
-- Category editing when auto-detection is wrong
-  - Drag and drop
-  - Right-click move/remove
-  - Save/cancel batch edits
-- Charts:
-  - Top Plugins
-  - Plugins by Folder
-  - Plugins by Stage
-- Same folder/stage/date-range filtering model
-- `All Projects` defaults range to `All` when you switch tabs, then you can still pick any range/date
+**Overview** shows total, work, and inactive time. It includes Time Tracked, Most Time Tracked, and Project Progress charts. Optional charts cover bounces over time, activity by date, and time-weighted plugin use. Filter by folder, stage, work mode, or date range (7, 30, or 90 days, all dates, or a custom range).
 
-### Library
+Plugins, Library, and Deliverables each have **Tracked Projects** and **All Projects** views. Switching to All Projects resets the date range to All. You can then choose another range.
 
-- Project table with key metadata (BPM, key, time signature, tracks, size, modified dates)
-- If a project has additional manual metadata values, table labels show `<value> (multiple)`
-- Date range filtering uses:
-  - `file_modified_at` first
-  - fallback to `last_opened_at`
-  - fallback to latest snapshot capture time
-  - fallback to `created_at`
-- Filters and controls:
-  - Folder / Stage
-  - Key / time signature
-  - BPM range
-  - search + sorting + pagination
-- Key/time signature/BPM filters and distributions include both:
-  - detected snapshot values
-  - manual values added in Project Detail
-- Charts for distribution and top projects
-- `All Projects` lets you add projects back into tracked scope
-- `All Projects` defaults range to `All` when you switch tabs, then you can still pick any range/date
+| View | Date used for filtering, in order of availability |
+| --- | --- |
+| Plugins | `file_modified_at`, `last_opened_at`, `created_at` |
+| Library | `file_modified_at`, `last_opened_at`, latest snapshot capture, `created_at` |
+| Deliverables | Bounce modification time, then capture time |
 
-### Deliverables
+**Plugins** ranks plugins and compares use by folder and stage. Filter by folder, stage, and date. To correct a category, drag the plugin or right-click to move or remove it. Save or cancel the batch of edits.
 
-- Recent bounce files with:
-  - quick play/stop
-  - duration
-  - project link
-  - folder/stage/key/BPM/time sig context
-  - date + size
-- Tags per bounce:
-  - quick add/edit
-  - right-click remove
-- Date range filtering uses bounce modified date (fallback to capture time)
-- `All Projects` defaults range to `All` when you switch tabs, then you can still pick any range/date
-- Charts:
-  - Bounces by Folder
-  - Bounces by Stage
-  - Bounces by Tag
-- Filters:
-  - Folder / Stage
-  - date range
-  - key
-  - tag
-  - sort mode
-- Key filter and row labels use detected values plus any manual metadata values from Project Detail
-- When there are multiple values for BPM/key/time sig, Deliverables labels show `<value> (multiple)`
-- Switching `Tracked Projects` / `All Projects` can run a full Deliverables sync, then refresh list/charts
-- Auto sync on tab switch is throttled to avoid repeated rescans when switching rapidly
-- Folder and stage filter changes do not trigger full rescans
-- Refresh button runs a scoped rescan on demand
-- Deliverables list loads in fast windows (`50` rows initially, then `Load more`)
+**Library** lists BPM, key, time signature, track count, size, and modification date. Search, sort, or page through the table and filter by folder, stage, key, time signature, or BPM range. Charts show distributions and top projects. Use All Projects to return a project to the tracked list.
 
-### Project Detail
+**Deliverables** lists recent bounces with playback, duration, date, size, and links to each project. Rows include folder, stage, key, BPM, and time signature. Add or edit tags inline, or right-click to remove one. Filter by folder, stage, date, key, or tag, change the sort order, and compare counts by folder, stage, or tag. The list starts with 50 rows. Select **Load more** for the next batch.
 
-- Project metadata chips near title (BPM, time sig, key, sample rate)
-- Metadata chips show up to 3 values per field, then `+N` overflow
-- `i` metadata button opens a popover where you can add/remove extra BPM/key/time sig values
-- Detected base values from Logic metadata stay read-only and are not replaced by manual values
-- Last opened line includes file size and project age
-- Stage selector
-- Two compact summary cards:
-  - Time tracked
-  - Total tracks and audio files
-- Progress chart (tracks/audio over range)
-- Bounce list with playback and tags
-- Notes panel with save
-- Session history
+Switching project views can rescan bounces and update the list and charts. Tracker limits repeated scans during rapid switching. Folder and stage filters update the view directly. **Refresh** rescans the current scope.
 
-### Settings
+**Project Detail** shows time tracked, track and audio file counts, progress over time, bounce playback and tags, notes, and session history. Set the project stage here. The last-opened line includes file size and project age.
 
-- Connect and scan Logic project folders (Library Source)
-- Source suggestions prioritize:
-  - roots inferred from your tracked project paths
-  - common macOS Logic locations under `~/Music`
-- Check Automation permission
-- App behavior toggles:
-  - Start hidden in Dock
-  - Open window when Logic opens
-  - Close app when Logic closes
-  - Hide to Dock when window closes
-  - Track inactive time (on/off)
-  - Set the idle threshold in seconds or minutes. The default is 5 minutes. Supported range is 30 seconds to 2 hours.
+BPM, key, time signature, and sample rate appear beside the project title. Each field shows up to three values and `+N` for additional values. Use the information button to add or remove BPM, key, and time signature values. Detected values remain read-only. Library filters and distributions include manual values alongside detected values. Deliverables uses both for its key filter and row labels. Both views mark fields with additional values as `<value> (multiple)`.
 
-## How Tracking Works
+## Build the product site
 
-- Monitor loop runs every 5 seconds while app is running.
-- Opening a Logic project while Tracker is running starts/continues tracking for that project.
-- Snapshots are captured periodically and on save changes.
-- Bounce files are scanned and added automatically.
-- Library source scans also index project `Bounces/` folders in the same pass.
-- BPM, key, and time signature are read from Logic `MetaData.plist` for the latest snapshot value.
-- Optional manual BPM/key/time signature values are saved locally per project and merged into Library/Deliverables labels and filters.
-- On first app launch cycle, main content shows a minimal skeleton until core data has loaded.
-- Inactive time is counted only when:
-  - system input is idle for at least the configured threshold
-  - Logic is not playing
-  - Logic is not recording
-
-## First-Time Setup
-
-1. Launch Logic Pro Tracker.
-2. Open **Settings**.
-3. In **Library Source**, connect your Logic projects folder.
-4. Run a scan.
-5. Open Logic projects normally. Tracker will detect open projects and log sessions.
-
-## Permissions
-
-Automation permission is recommended on macOS.
-
-Used for:
-
-- reliable open-project detection in Logic
-- playback/record transport checks used in active/inactive time handling
-
-Without permission, core tracking still runs, but project and transport detection can be less reliable.
-
-## Data and Privacy
-
-- Database path:
-  - `~/Library/Application Support/com.dawtracker.app/tracker.db`
-- Data stays on your machine.
-- No external service dependency for tracking analytics.
-
-## Build From Source
-
-```bash
-npm ci
-npm run tauri dev
-```
-
-Production build:
-
-```bash
-npm run tauri build
-```
-
-Output bundles are under:
-
-- `src-tauri/target/release/bundle/`
+From the repository root, run `npm ci` and `npm run dev` for local development. Use `npm run build` to generate the site in `dist/`. The site's `/download` page has the macOS installer, system requirements, and installation instructions.

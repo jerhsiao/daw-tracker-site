@@ -1,11 +1,13 @@
-App screenshots used on the website:
+# App screenshots
 
-1. `overview-dashboard.png` - Overview in light mode on the Features page
-2. `plugins-analytics.png` - Plugin analytics view
-3. `project-library.png` - Project library view
-4. `bounce-deliverables.png` - Bounce deliverables view
-5. `project-detail.png` - Project detail view
+All captures use a sample workspace. Use PNGs around 1600 pixels wide, at 2× resolution when available.
 
-The homepage uses `overview-dashboard-dark.png`. The download page uses `settings.png` with the idle threshold set to 5 minutes. All captures show a sample workspace.
-
-Recommended size: 1600px wide, PNG, 2x if available.
+| Page | Screenshot |
+| --- | --- |
+| Home | `overview-dashboard-dark.png` |
+| Features, Overview | `overview-dashboard.png` (light mode) and `activity-heatmap-dark.png` (full-size heatmap) |
+| Features, Plugins | `plugins-analytics.png` |
+| Features, Library | `project-library.png` |
+| Features, Deliverables | `bounce-deliverables.png` |
+| Features, Projects | `project-detail.png` |
+| Download | `settings.png`, with the idle threshold set to five minutes |
